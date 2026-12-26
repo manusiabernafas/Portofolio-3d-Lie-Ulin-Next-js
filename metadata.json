@@ -1,0 +1,6 @@
+{
+  "name": "M Lie Ulin Nuha — 3D Studio Portfolio & CMS",
+  "description": "Multiplatform portfolio and headless CMS for M Lie Ulin Nuha (Dev Ops, Marketer 6.0, Finance Data Analyst) backed by PostgreSQL Cloud SQL.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

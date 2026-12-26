@@ -1,0 +1,151 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Syne", "Plus Jakarta Sans", sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-studio-bg-dark: #0b0b0f;
+  --color-studio-frame-dark: #14141d;
+  --color-studio-card-dark: #1b1b26;
+  --color-studio-border-dark: #2d2d40;
+
+  --color-studio-purple: #9d4edd;
+  --color-studio-purple-deep: #7b2cbf;
+  --color-studio-lime: #b5ff3b;
+  --color-studio-orange: #ff7a2f;
+  --color-studio-pink: #ffa6c9;
+  --color-studio-sky: #abe7ff;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Neo-Brutalist crisp shadows */
+.studio-shadow {
+  box-shadow: 4px 4px 0px #0b0b0f;
+}
+.dark .studio-shadow {
+  box-shadow: 4px 4px 0px #000000;
+}
+
+.studio-shadow-lg {
+  box-shadow: 6px 6px 0px #0b0b0f;
+}
+.dark .studio-shadow-lg {
+  box-shadow: 6px 6px 0px #000000;
+}
+
+.studio-card-hover {
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.studio-card-hover:hover {
+  transform: translate(-2px, -4px) rotate(-0.35deg);
+  box-shadow: 7px 7px 0px #0b0b0f;
+}
+.dark .studio-card-hover:hover {
+  box-shadow: 7px 7px 0px #000000;
+}
+
+.studio-btn {
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 160ms ease;
+}
+.studio-btn:hover:not(:disabled) {
+  transform: translate(-1px, -2px);
+  box-shadow: 4px 4px 0px #0b0b0f;
+}
+.dark .studio-btn:hover:not(:disabled) {
+  box-shadow: 4px 4px 0px #000000;
+}
+.studio-btn:active:not(:disabled) {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0px #0b0b0f;
+}
+
+/* Floating 3D Hero mascot animation */
+@keyframes studioFloat {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(1.2deg);
+  }
+}
+
+.animate-studio-float {
+  animation: studioFloat 4.8s ease-in-out infinite;
+}
+
+/* Infinite Acid Lime Marquee */
+@keyframes studioMarquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-studio-marquee {
+  display: flex;
+  width: max-content;
+  animation: studioMarquee 26s linear infinite;
+}
+
+.animate-studio-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Glossy highlight overlay on studio cards & pill buttons */
+.glossy-sheen {
+  background-image: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.24) 0%,
+    rgba(255, 255, 255, 0.04) 42%,
+    rgba(255, 255, 255, 0) 43%
+  );
+}
+
+/* Desktop custom cursor */
+@media (pointer: fine) {
+  .has-custom-cursor,
+  .has-custom-cursor a,
+  .has-custom-cursor button,
+  .has-custom-cursor input,
+  .has-custom-cursor textarea,
+  .has-custom-cursor select {
+    cursor: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-studio-float,
+  .animate-studio-marquee {
+    animation: none !important;
+  }
+  .studio-card-hover,
+  .studio-btn {
+    transition: none !important;
+  }
+}
